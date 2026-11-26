@@ -27,3 +27,33 @@ the input length keep every observation.
 Event retention here means the peak observation itself was selected. This
 baseline spaces samples by row position. Irregular timestamps can produce
 unequal time intervals between selected points.
+
+## Compare bucket minima and maxima
+
+```sh
+python spike_demo.py --budget 10 --method uniform
+python spike_demo.py --budget 10 --method minmax
+```
+
+Both methods select ten rows. Uniform sampling misses the spike at index 51.
+MinMax keeps it at height 10. MinMax splits the interior rows into four
+contiguous buckets of roughly equal size. Each contributes its lowest and
+highest observation in their original time order. Ties go to the earliest
+minimum and latest maximum so a flat bucket keeps both ends.
+
+The budget is a ceiling. When reducing a series, MinMax reserves two endpoints
+and spends the remaining slots in pairs. An odd budget can leave one slot
+unused. Below four slots it uses uniform sampling. Supply finite numeric
+values in observation order. Buckets are based on row counts.
+
+Optional reference check (tested on Python 3.12):
+
+```sh
+python -m pip install numpy==2.3.5 tsdownsample==0.1.4.1
+python check_minmax_reference.py
+```
+
+The check compares selected indices on 120 seeded signals with distinct values
+and equal-width interior buckets. Both implementations receive the same bucket
+boundaries. The reference processes just the interior because this study keeps
+the endpoints separately. Unit tests cover the study's tie policy.

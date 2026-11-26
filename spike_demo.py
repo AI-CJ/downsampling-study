@@ -1,16 +1,21 @@
-"""Measure whether uniform sampling keeps a one-observation peak."""
+"""Measure whether a sampler keeps a one-observation peak."""
 import argparse
 
-from sampling import uniform_indices
+from sampling import minmax_indices, uniform_indices
 
 
-def measure_spike(budget: int, spike_index: int) -> dict:
+def measure_spike(budget: int, spike_index: int, method: str = "uniform") -> dict:
     length = 101
     if not 0 <= spike_index < length:
         raise ValueError("spike index must be between 0 and 100")
     signal = [0] * length
     signal[spike_index] = 10
-    indices = uniform_indices(length, budget)
+    if method == "uniform":
+        indices = uniform_indices(length, budget)
+    elif method == "minmax":
+        indices = minmax_indices(signal, budget)
+    else:
+        raise ValueError(f"unknown method: {method}")
     return {
         "indices": indices,
         "original_peak": max(signal),
@@ -25,9 +30,10 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--budget", type=int, default=11)
     parser.add_argument("--spike-index", type=int, default=51)
+    parser.add_argument("--method", choices=("uniform", "minmax"), default="uniform")
     args = parser.parse_args()
     try:
-        result = measure_spike(args.budget, args.spike_index)
+        result = measure_spike(args.budget, args.spike_index, args.method)
     except ValueError as exc:
         parser.error(str(exc))
     print(json.dumps(result, indent=2))
