@@ -57,3 +57,30 @@ The check compares selected indices on 120 seeded signals with distinct values
 and equal-width interior buckets. Both implementations receive the same bucket
 boundaries. The reference processes just the interior because this study keeps
 the endpoints separately. Unit tests cover the study's tie policy.
+
+## Select points by triangle area
+
+```sh
+python spike_demo.py --method lttb --budget 10
+```
+
+Largest Triangle Three Buckets (LTTB) keeps both endpoints and divides the
+interior observations into groups by row count. Earlier groups receive the
+extra rows when the division is uneven. For each group it keeps the point
+forming the largest triangle with the previously chosen point and the average
+position of the next group. The final endpoint supplies the last lookahead.
+Ties select the earliest row. Budgets below three use the uniform endpoint rule.
+
+At ten points LTTB retains the spike at index 51. Triangle areas use the
+actual timestamps. Supply finite values and strictly increasing times.
+Split separate recording segments before sampling if a gap should break the line.
+
+To repeat the optional reference comparison in a fresh Python 3.12 environment:
+
+```sh
+python -m pip install numpy==1.26.4 lttb==0.3.2
+python check_lttb_reference.py
+```
+
+The script checks the exact selected observations on 40 seeded, irregularly
+timed signals at four budgets each.

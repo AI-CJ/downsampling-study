@@ -1,7 +1,7 @@
 """Measure whether a sampler keeps a one-observation peak."""
 import argparse
 
-from sampling import minmax_indices, uniform_indices
+from sampling import lttb_indices, minmax_indices, uniform_indices
 
 
 def measure_spike(budget: int, spike_index: int, method: str = "uniform") -> dict:
@@ -14,6 +14,8 @@ def measure_spike(budget: int, spike_index: int, method: str = "uniform") -> dic
         indices = uniform_indices(length, budget)
     elif method == "minmax":
         indices = minmax_indices(signal, budget)
+    elif method == "lttb":
+        indices = lttb_indices(range(length), signal, budget)
     else:
         raise ValueError(f"unknown method: {method}")
     return {
@@ -30,7 +32,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--budget", type=int, default=11)
     parser.add_argument("--spike-index", type=int, default=51)
-    parser.add_argument("--method", choices=("uniform", "minmax"), default="uniform")
+    parser.add_argument("--method", choices=("uniform", "minmax", "lttb"), default="uniform")
     args = parser.parse_args()
     try:
         result = measure_spike(args.budget, args.spike_index, args.method)
