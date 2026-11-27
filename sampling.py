@@ -76,3 +76,16 @@ def lttb_indices(times: Sequence[float], values: Sequence[float], budget: int) -
         start = stop
     selected.append(length - 1)
     return selected
+
+
+def sample_indices(method: str, times: Sequence[float], values: Sequence[float], budget: int) -> list[int]:
+    if len(times) != len(values):
+        raise ValueError("times and values must have the same length")
+    if method == "uniform":
+        return uniform_indices(len(values), budget)
+    elif method == "minmax":
+        return minmax_indices(values, budget)
+    elif method == "lttb":
+        return lttb_indices(times, values, budget)
+    else:
+        raise ValueError(f"unknown method: {method}")

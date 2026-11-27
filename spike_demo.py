@@ -1,7 +1,7 @@
 """Measure whether a sampler keeps a one-observation peak."""
 import argparse
 
-from sampling import lttb_indices, minmax_indices, uniform_indices
+from sampling import sample_indices
 
 
 def measure_spike(budget: int, spike_index: int, method: str = "uniform") -> dict:
@@ -10,14 +10,7 @@ def measure_spike(budget: int, spike_index: int, method: str = "uniform") -> dic
         raise ValueError("spike index must be between 0 and 100")
     signal = [0] * length
     signal[spike_index] = 10
-    if method == "uniform":
-        indices = uniform_indices(length, budget)
-    elif method == "minmax":
-        indices = minmax_indices(signal, budget)
-    elif method == "lttb":
-        indices = lttb_indices(range(length), signal, budget)
-    else:
-        raise ValueError(f"unknown method: {method}")
+    indices = sample_indices(method, range(length), signal, budget)
     return {
         "indices": indices,
         "original_peak": max(signal),

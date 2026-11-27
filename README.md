@@ -84,3 +84,28 @@ python check_lttb_reference.py
 
 The script checks the exact selected observations on 40 seeded, irregularly
 timed signals at four budgets each.
+
+## Reconstruction across a recording gap
+
+Run `python gap_study.py --per-segment 10` for a CSV comparison. Each of two
+segments has 101 observations with repeating time steps of 1, 3 and 2. The first
+ends at time 199 and the second starts at 500. Both have a ramp between two flat
+regions. One has a single upward spike, the other a single downward spike.
+
+The sampler gets the same point budget for each segment. An event counts as
+retained when its original row is selected. To measure line shape, the study
+connects adjacent selected points within each segment and reads the line's
+height at each original timestamp. Root mean square error (RMSE) is the square
+root of the mean squared difference from the recorded heights. All 202
+observations have equal weight. The gap contributes no observations or errors.
+
+| Method | Selected rows | Events retained | RMSE |
+| --- | ---: | ---: | ---: |
+| Uniform | 20 | 0 of 2 | 1.093 |
+| MinMax | 20 | 2 of 2 | 3.069 |
+| LTTB | 20 | 2 of 2 | 2.018 |
+
+At this budget, a line through a retained spike can stretch the excursion across
+several neighboring observations. Uniform sampling misses both spikes but has
+the smallest average squared error on this recording. These results depend on
+event positions, budget and the use of straight lines between selected points.
