@@ -9,6 +9,7 @@ standard library.
 ```sh
 python spike_demo.py
 python spike_demo.py --spike-index 50
+python -m pip install -r requirements-viewer.txt
 python -m unittest discover -s tests -v
 ```
 
@@ -109,3 +110,21 @@ At this budget, a line through a retained spike can stretch the excursion across
 several neighboring observations. Uniform sampling misses both spikes but has
 the smallest average squared error on this recording. These results depend on
 event positions, budget and the use of straight lines between selected points.
+
+
+## Explore the recording
+
+```sh
+python -m pip install -r requirements-viewer.txt
+python comparison.py comparison.html
+```
+
+Open `comparison.html` in a browser. It includes the data and Plotly, so it
+works offline. Choose a point budget per segment from the dropdown. Click a
+legend entry to hide or show a line. Drag across a spike to zoom, then
+double-click the plot to restore the full recording. The shaded interval marks
+the recording gap. Zoom changes the view while keeping the selected samples
+fixed. The chart offers five preset budgets for the two example segments.
+
+The test workflow also generates the same HTML file. From a successful Actions
+run, download the recording-comparison artifact, unzip it and open the file.
