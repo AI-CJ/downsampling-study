@@ -1,0 +1,121 @@
+{
+  "python": "3.12.14",
+  "system": "Linux",
+  "architecture": "x86_64",
+  "results": [
+    {
+      "method": "uniform",
+      "rows": 10000,
+      "budget": 200,
+      "selected": 200,
+      "durations_ns": [
+        12228,
+        11176,
+        10516,
+        10105,
+        9774,
+        9884,
+        9574,
+        9734,
+        9594
+      ],
+      "median_ns": 9884,
+      "peak_python_bytes": 7908
+    },
+    {
+      "method": "minmax",
+      "rows": 10000,
+      "budget": 200,
+      "selected": 200,
+      "durations_ns": [
+        479294,
+        431034,
+        446246,
+        430122,
+        447417,
+        429731,
+        450332,
+        456501,
+        430502
+      ],
+      "median_ns": 446246,
+      "peak_python_bytes": 7964
+    },
+    {
+      "method": "lttb",
+      "rows": 10000,
+      "budget": 200,
+      "selected": 200,
+      "durations_ns": [
+        2869254,
+        2846541,
+        2884507,
+        2847413,
+        2856556,
+        2838630,
+        2844127,
+        3152240,
+        2894972
+      ],
+      "median_ns": 2856556,
+      "peak_python_bytes": 8484
+    },
+    {
+      "method": "uniform",
+      "rows": 100000,
+      "budget": 200,
+      "selected": 200,
+      "durations_ns": [
+        11367,
+        10606,
+        10375,
+        10125,
+        9905,
+        10114,
+        10005,
+        9835,
+        9965
+      ],
+      "median_ns": 10114,
+      "peak_python_bytes": 8068
+    },
+    {
+      "method": "minmax",
+      "rows": 100000,
+      "budget": 200,
+      "selected": 200,
+      "durations_ns": [
+        4026504,
+        4086653,
+        4030741,
+        3955990,
+        3942310,
+        3987427,
+        3938956,
+        3952495,
+        3937634
+      ],
+      "median_ns": 3955990,
+      "peak_python_bytes": 8156
+    },
+    {
+      "method": "lttb",
+      "rows": 100000,
+      "budget": 200,
+      "selected": 200,
+      "durations_ns": [
+        28970532,
+        28598074,
+        28911414,
+        33499664,
+        28890264,
+        29297091,
+        28951644,
+        28528301,
+        28724290
+      ],
+      "median_ns": 28911414,
+      "peak_python_bytes": 8676
+    }
+  ]
+}

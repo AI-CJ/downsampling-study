@@ -1,7 +1,8 @@
 # Time-series downsampling study
 
-How easily can a brief event disappear from a line chart? This first experiment
-compares a signal with the observations kept by uniform index sampling.
+How easily can a brief event disappear from a line chart? Compare uniform, MinMax and LTTB sampling on known spikes and inspect the
+effect of the point budget on the reconstructed line. Read the [study report](REPORT.md)
+for measured fidelity, runtime, memory and limitations.
 
 Run from the repository root with Python 3.9 or newer. The experiment uses the
 standard library.
